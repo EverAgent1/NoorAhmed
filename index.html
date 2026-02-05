@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Ahmed | Creative Front-End Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth;
+            color: #0f172a;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        .nav-blur {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .reveal { opacity: 0; transform: translateY(20px); }
+        
+        /* Glassmorphism Classes */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .glass-btn-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-btn-dark:hover {
+            background: rgba(15, 23, 42, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fintech-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f1f5f9;
+            background: white;
+        }
+        .fintech-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+            border-color: #e2e8f0;
+        }
+        .section-tab { display: none; }
+        .section-tab.active { display: block; }
+        .active-link { color: #2563eb !important; border-bottom: 2px solid #2563eb; }
+
+        #project-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background: white;
+            display: none;
+            overflow-y: auto;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-element { animation: float 6s ease-in-out infinite; }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: #2563eb;
+            z-index: 100;
+            width: 0%;
+        }
+
+        .bg-vertex { background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); }
+        .bg-albodent { background: #fafaf9; }
+        .text-gold { color: #D4AF37; }
+
+        .footer-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+        .footer-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="progress-bar" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-blur border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showSection('home')">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">N</div>
+                <span class="font-bold text-lg tracking-tight uppercase">Noor Ahmed</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-500">
+                <button onclick="showSection('home')" class="nav-btn active-link transition hover:text-blue-600 py-1">Home</button>
+                <button onclick="showSection('about')" class="nav-btn transition hover:text-blue-600 py-1">About</button>
+                <button onclick="showSection('services')" class="nav-btn transition hover:text-blue-600 py-1">Services</button>
+                <button onclick="showSection('work')" class="nav-btn transition hover:text-blue-600 py-1">Work</button>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Noorahmed55p@gmail.com&su=Portfolio%20Inquiry" target="_blank" class="glass-btn-dark text-white px-6 py-2.5 rounded-full shadow-lg shadow-slate-200/50">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Fullscreen Overlay -->
+    <div id="project-overlay">
+        <div class="sticky top-0 z-[110] p-6 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-slate-100">
+            <button onclick="closeProject()" class="flex items-center gap-2 text-slate-500 font-bold hover:text-slate-900 transition-colors">
+                <span>←</span> Back to Portfolio
+            </button>
+            <div id="overlay-project-name" class="font-bold uppercase tracking-widest text-xs text-slate-400">Project View</div>
+            <a id="modal-contact-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=Noorahmed55p@gmail.com&su=Project%20Inquiry" target="_blank" class="text-blue-600 font-bold text-sm">Hire for similar project</a>
+        </div>
+        <div id="overlay-content" class="pb-24">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <main id="home" class="section-tab active pt-24">
+        <section class="px-6 py-20 lg:py-32 bg-slate-50/50">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="reveal inline-flex items-center gap-2 glass-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    Creative Front-End Specialist
+                </div>
+                <h1 class="reveal text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
+                    Crafting <span class="gradient-text">Immersive Motion</span> & Digital Interfaces
+                </h1>
+                <p class="reveal text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
+                    I build high-end, interaction-driven websites for startups that care about precision. Expert in GSAP, Tailwind, and React.
+                </p>
+                <div class="reveal flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="showSection('work')" class="w-full sm:w-auto px-10 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-xl shadow-blue-200 transition-all">View Projects</button>
+                    <button onclick="showSection('services')" class="w-full sm:w-auto px-10 py-4 glass-btn text-slate-900 rounded-xl font-bold">My Expertise</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Preview -->
+        <section class="py-24 px-6 bg-white">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
+                <div onclick="openProject('vantix')" class="cursor-pointer reveal fintech-card p-1 rounded-[2.5rem] overflow-hidden group">
+                    <div class="bg-vertex h-64 rounded-[2.2rem] flex items-center justify-center overflow-hidden">
+                        <div class="text-white font-light tracking-[0.4em] opacity-40 group-hover:scale-110 transition-transform duration-700 uppercase">VANTIX</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Vertex Digital Craftsmanship</h3>
+                        <p class="text-slate-500 text-sm">Dark-mode precision & scrollytelling.</p>
+                    </div>
+                </div>
+                <div onclick="openProject('albodent')" class="cursor-pointer reveal fintech-card p-1 rounded-[2.5rem] overflow-hidden group">
+                    <div class="bg-albodent h-64 rounded-[2.2rem] flex items-center justify-center border border-slate-100">
+                        <div class="text-gold font-serif italic text-3xl group-hover:tracking-widest transition-all duration-700">Albodent</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Albodent Luxury Dental</h3>
+                        <p class="text-slate-500 text-sm">Minimalist aesthetic & serene UI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- WORK PAGE -->
+    <main id="work" class="section-tab pt-32 pb-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-20">
+                <h2 class="reveal text-4xl md:text-6xl font-extrabold mb-6">Case Studies</h2>
+                <p class="reveal text-slate-500 text-xl font-medium">Detailed work from the Vantix, Albodent, and Nexus ecosystems.</p>
+            </div>
+            
+            <div class="space-y-40">
+                <!-- Project: Vertex / Vantix -->
+                <div class="reveal group grid md:grid-cols-2 gap-16 items-center">
+                    <div class="relative overflow-hidden rounded-[2.5rem] bg-vertex aspect-square flex items-center justify-center shadow-2xl">
+                        <div class="float-element w-72 h-48 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8">
+                            <div class="w-12 h-1 bg-blue-500 mb-6"></div>
+                            <div class="space-y-3">
+                                <div class="w-full h-2 bg-white/10 rounded-full"></div>
+                                <div class="w-5/6 h-2 bg-white/10 rounded-full"></div>
+                                <div class="w-4/6 h-2 bg-white/10 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-blue-500 font-bold text-xs uppercase tracking-[0.2em]">Craftsmanship</span>
+                        <h3 class="text-4xl font-bold mt-4 mb-6 leading-tight">Vantix: High-End Digital</h3>
+                        <p class="text-slate-500 font-medium mb-8 text-lg leading-relaxed">
+                            A dark-mode, high-precision landing page featuring custom GSAP journey protocols and scroll-triggered progress bars.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mb-10">
+                            <span class="px-4 py-2 glass-btn rounded-full text-xs font-bold text-slate-600">GSAP Protocol</span>
+                            <span class="px-4 py-2 glass-btn rounded-full text-xs font-bold text-slate-600">Dark UI</span>
+                        </div>
+                        <button onclick="openProject('vantix')" class="flex items-center gap-3 font-bold group/btn">
+                            Explore Project <span class="group-hover/btn:translate-x-2 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project: Albodent -->
+                <div class="reveal group grid md:grid-cols-2 gap-16 items-center">
+                    <div class="md:order-last relative overflow-hidden rounded-[2.5rem] bg-[#fdfdfc] border border-slate-100 aspect-square flex items-center justify-center shadow-lg">
+                        <div class="text-center">
+                            <div class="text-[#D4AF37] text-5xl font-serif italic mb-4">A</div>
+                            <div class="w-32 h-[1px] bg-[#D4AF37]/30 mx-auto"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-[#D4AF37] font-bold text-xs uppercase tracking-[0.2em]">Luxury Service</span>
+                        <h3 class="text-4xl font-bold mt-4 mb-6 leading-tight">Albodent: Dental Serenity</h3>
+                        <p class="text-slate-500 font-medium mb-8 text-lg leading-relaxed">
+                            A luxury dental clinic website that prioritizes calmness and trust. Built with an "Inter" typography stack and gold accents.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mb-10">
+                            <span class="px-4 py-2 glass-btn rounded-full text-xs font-bold text-slate-600">Luxury UX</span>
+                            <span class="px-4 py-2 glass-btn rounded-full text-xs font-bold text-slate-600">Inter Font</span>
+                        </div>
+                        <button onclick="openProject('albodent')" class="flex items-center gap-3 font-bold group/btn">
+                            Explore Project <span class="group-hover/btn:translate-x-2 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ABOUT PAGE -->
+    <main id="about" class="section-tab pt-32 pb-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="reveal text-4xl md:text-6xl font-bold mb-10">Creative <span class="text-blue-600">Developer</span> & Designer.</h2>
+            <div class="reveal grid md:grid-cols-3 gap-12 text-lg text-slate-600 font-medium leading-relaxed">
+                <div class="md:col-span-2 space-y-6">
+                    <p>I specialize in building high-fidelity digital interfaces that feel as good as they look. My work bridges the gap between static design and interactive reality.</p>
+                </div>
+                <div class="glass-btn p-8 rounded-3xl border border-slate-100 h-fit">
+                    <h4 class="font-bold mb-6 text-xs uppercase tracking-widest text-slate-400">Main Stack</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-slate-900">GSAP</span>
+                            <span class="text-blue-600">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-slate-900">React</span>
+                            <span class="text-blue-600">Expert</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SERVICES PAGE -->
+    <main id="services" class="section-tab pt-32 pb-24 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="reveal text-4xl md:text-5xl font-bold mb-16">Capabilities</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="reveal glass-btn p-10 rounded-[2.5rem]">
+                    <div class="text-3xl mb-6">⚡</div>
+                    <h3 class="text-xl font-bold mb-4">Front-End Development</h3>
+                    <p class="text-slate-500 text-sm">Pixel-perfect implementation of complex designs.</p>
+                </div>
+                <div class="reveal glass-btn p-10 rounded-[2.5rem]">
+                    <div class="text-3xl mb-6">🪄</div>
+                    <h3 class="text-xl font-bold mb-4">Motion Design</h3>
+                    <p class="text-slate-500 text-sm">Interactive storytelling through GSAP triggers.</p>
+                </div>
+                <div class="reveal glass-btn p-10 rounded-[2.5rem]">
+                    <div class="text-3xl mb-6">📐</div>
+                    <h3 class="text-xl font-bold mb-4">UI Engineering</h3>
+                    <p class="text-slate-500 text-sm">Designing scalable component libraries.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CONTACT CTA SECTION -->
+    <section class="py-32 px-6 bg-slate-50">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="reveal text-4xl md:text-6xl font-extrabold mb-8 leading-tight tracking-tight">Ready to elevate <br> your digital presence?</h2>
+            <div class="reveal flex flex-col sm:flex-row justify-center gap-6 mt-12">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Noorahmed55p@gmail.com&su=Project%20Inquiry" target="_blank" class="px-10 py-5 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-xl shadow-blue-200 text-lg">Start a Conversation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white pt-24 pb-12 px-6 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white font-bold text-lg">N</div>
+                        <span class="font-bold text-xl tracking-tight uppercase">Noor Ahmed</span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm text-lg font-medium leading-relaxed">
+                        Creative Front-End Specialist focused on high-precision motion and immersive digital interfaces.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">Navigation</h4>
+                    <ul class="space-y-4 text-sm font-bold">
+                        <li><button onclick="showSection('home')" class="footer-link text-slate-600 hover:text-blue-600">Home</button></li>
+                        <li><button onclick="showSection('work')" class="footer-link text-slate-600 hover:text-blue-600">Case Studies</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">Connect</h4>
+                    <ul class="space-y-4 text-sm font-bold">
+                        <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Noorahmed55p@gmail.com" target="_blank" class="footer-link text-slate-600 hover:text-blue-600">Email</a></li>
+                        <li><a href="#" class="footer-link text-slate-600 hover:text-blue-600">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-slate-400 text-sm font-medium">&copy; 2024 Noor Ahmed. Built with GSAP.</p>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="glass-btn px-6 py-2 rounded-full text-slate-900 font-bold text-sm flex items-center gap-2">
+                    Back to top ↑
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const projects = {
+            vantix: {
+                name: "Vantix / Vertex",
+                color: "#050505",
+                content: `<div class="bg-black text-white min-h-screen px-6 py-24"><div class="max-w-4xl mx-auto"><h1 class="text-6xl font-bold mb-12">Digital Precision Protocol</h1><p class="text-slate-400">Dark-mode obsidian aesthetics and micro-interactions.</p></div></div>`
+            },
+            albodent: {
+                name: "Albodent",
+                color: "#D4AF37",
+                content: `<div class="bg-[#FAFAF9] text-[#1C1917] min-h-screen px-6 py-24"><div class="max-w-4xl mx-auto"><h1 class="text-6xl font-serif italic mb-12">Luxury Serenity</h1><p class="text-stone-500">Luxury dental care reimagined.</p></div></div>`
+            }
+        };
+
+        function openProject(id) {
+            const project = projects[id];
+            if (!project) return;
+            const overlay = document.getElementById('project-overlay');
+            const content = document.getElementById('overlay-content');
+            const name = document.getElementById('overlay-project-name');
+            const contactLink = document.getElementById('modal-contact-link');
+
+            name.innerText = project.name;
+            content.innerHTML = project.content;
+            if(contactLink) contactLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=Noorahmed55p@gmail.com&su=Inquiry regarding ${project.name}`;
+            
+            overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            gsap.fromTo(overlay, { y: '100%' }, { y: 0, duration: 0.8, ease: "power4.out" });
+        }
+
+        function closeProject() {
+            const overlay = document.getElementById('project-overlay');
+            gsap.to(overlay, { y: '100%', duration: 0.6, ease: "power4.in", onComplete: () => {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }});
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-tab').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-link');
+                if(btn.innerText.toLowerCase() === sectionId) btn.classList.add('active-link');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            initAnimations();
+        }
+
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            ScrollTrigger.getAll().forEach(t => t.kill());
+            gsap.from(".reveal", { opacity: 0, y: 30, stagger: 0.1, duration: 1, ease: "power3.out", delay: 0.1 });
+            ScrollTrigger.batch(".reveal", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, stagger: 0.15, duration: 1, ease: "power4.out", overwrite: true }),
+                start: "top 95%"
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progress = document.getElementById("scrollProgress");
+            if (progress) progress.style.width = scrolled + "%";
+        });
+
+        window.onload = initAnimations;
+    </script>
+</body>
+</html>
